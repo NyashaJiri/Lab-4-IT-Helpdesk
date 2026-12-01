@@ -40,6 +40,12 @@ This is a simulated incident. Identity verification and the final customer confi
 
 This ticket builds on my [Active Directory and PowerShell Lab](https://github.com/NyashaJiri/Active-Directory-PowerShell-Lab) for the Windows Server and domain setup.
 
+## 📺 Watch the Video:
+
+[![Ticket 01: Windows Account Lockout video thumbnail](assets/ticket-01-windows-account-lockout-thumbnail.png)](https://youtu.be/jFOqEdRAVyA)
+
+- **In this video, I walk through Ticket 01 from Jira triage to diagnosing and resolving a Windows account lockout.**
+
 ## 1. Ticket Review and Triage
 
 ### Step 1. Review the assigned request.
