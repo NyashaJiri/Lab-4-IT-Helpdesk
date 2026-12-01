@@ -44,9 +44,9 @@ This ticket builds on my [Active Directory and PowerShell Lab](https://github.co
 
 [![Ticket 01: Windows Account Lockout video thumbnail](assets/ticket-01-windows-account-lockout-thumbnail.png)](https://youtu.be/jFOqEdRAVyA)
 
-- **In this video, I walk through Ticket 01 from Jira triage to diagnosing and resolving a Windows account lockout.**
+- **In this video, I walk through Ticket 01 from ticket triage in Jira to resolving a Windows account lockout.**
 
-## 1. Ticket Review and Triage
+## 1. Ticket Triage
 
 ### Step 1. Review the assigned request.
 
@@ -58,7 +58,7 @@ The request is titled **Unable to sign in to Windows**. The user reports enterin
 
 ### Step 2. Assess impact and urgency.
 
-The incident affects one user's access to their work computer. In the recorded triage, **Impact** is set to **Minor / Localized**, **Urgency** to **High**, and **Priority** remains **Medium**.
+The incident affects one user's access to their work computer. During ticket triage, **Impact** is set to **Minor / Localized**, **Urgency** to **High**, and **Priority** remains **Medium**.
 
 ![Impact, urgency, and priority fields in Jira.](phase-1/impact-and-urgency.jpg)
 
@@ -190,7 +190,7 @@ The closing note records simulated user confirmation. In the narration, this con
 
 ## Project Outcomes & Key Achievements
 
-- **Incident Triage** · Reviewed the user's report and assessed the scope and urgency of the problem.
+- **Ticket Triage** · Reviewed the user's report and assessed the scope and urgency of the problem.
 - **Evidence-Based Troubleshooting** · Connected the Windows error, PowerShell account state, and Security event to the account lockout diagnosis.
 - **Account Recovery** · Unlocked the user in Active Directory and verified that `LockedOut` changed from `True` to `False`.
 - **User Communication** · Provided an acknowledgement, explained the identity-verification requirement, and requested a sign-in test after recovery.
