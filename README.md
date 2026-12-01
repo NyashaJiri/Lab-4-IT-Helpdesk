@@ -1,4 +1,6 @@
-# IT Help Desk Lab | Ticket 1 · Unable to Sign In
+# Lab 4 · IT Helpdesk Lab
+
+## Ticket 01 · Windows Account Lockout
 
 ## Overview
 
