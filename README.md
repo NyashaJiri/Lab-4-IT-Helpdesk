@@ -14,7 +14,7 @@ I review the request, assess its impact and urgency, communicate with the user, 
 
 The goal is to demonstrate a practical help desk workflow. **Understand the issue, gather evidence, restore access, verify the change, and leave useful ticket notes**.
 
-This is a simulated incident. Identity verification and the final customer confirmation are assumed for the demonstration; a separate verification call and successful post-recovery sign-in are not shown.
+This is a simulated incident. The walkthrough discusses identity verification and verifies the account unlock in Active Directory. It does not show a separate identity verification call or a successful Windows sign-in after the unlock.
 
 ## Lab Environment
 
@@ -34,7 +34,7 @@ This is a simulated incident. Identity verification and the final customer confi
 - Check whether the account is enabled, locked out, or expired.
 - Investigate the lockout event in the domain controller's Security log.
 - Unlock the account and verify its updated status.
-- Record troubleshooting and recovery, and show where user confirmation belongs before resolving the ticket.
+- Document the troubleshooting and recovery, then resolve the simulated ticket in Jira.
 
 ## Related Lab
 
@@ -160,41 +160,33 @@ The follow-up result shows **`LockedOut : False`**.
 
 ![PowerShell verification showing LockedOut False.](phase-5/verify-unlocked.jpg)
 
-*Screenshot shows that the account is no longer locked out. This verifies the directory change; the user still needs to confirm that sign-in works.*
+*Screenshot verifies that the account is no longer locked out in Active Directory. It does not verify a successful Windows sign-in.*
 
 ## 6. Document the Resolution and Close the Ticket
 
-### Step 1. Ask the user to test sign-in.
+### Step 1. Add concise internal notes.
 
-I tell the user that the account has been unlocked and ask them to confirm they can sign in successfully.
-
-![Customer reply confirming the unlock and requesting a sign-in test.](phase-6/customer-recovery-update.jpg)
-
-*Screenshot shows the customer-facing reply being drafted after the account was unlocked.*
-
-### Step 2. Add concise internal notes.
-
-The troubleshooting notes cover the reproduced error, the Active Directory unlock, the PowerShell verification, and the need for user confirmation.
+I documented the reproduced sign-in error, the Active Directory unlock, and the PowerShell result showing that the lockout flag cleared.
 
 ![Internal troubleshooting and recovery notes in Jira.](phase-6/resolution-notes.jpg)
 
 *Screenshot shows the internal record of the troubleshooting and recovery actions.*
 
-### Step 3. Record confirmation and resolve the request.
+### Step 2. Resolve the simulated request.
 
-The closing note records simulated user confirmation. In the narration, this confirmation is explicitly assumed for the lab. The ticket is then marked **Resolved** with the resolution **Done**.
+I marked the ticket **Resolved** in Jira with the resolution **Done**. The lab verified the account status in Active Directory. It did not include asking the user to retry, receiving a reply, or testing a successful Windows sign-in after the unlock.
 
-![Resolved Jira ticket with the final sign-in confirmation note.](phase-6/resolved-ticket.jpg)
+![Jira ticket marked Resolved.](phase-6/resolved-ticket.jpg)
 
-*Screenshot shows the resolved ticket and the technician's confirmation note. The recording documents the confirmation in Jira rather than showing a separate customer reply or a post-recovery Windows desktop.*
+*Screenshot shows the Jira ticket status. Any sign-in confirmation in the closing note was part of the simulation.*
 
 ## Project Outcomes & Key Achievements
 
 - **Ticket Triage** · Reviewed the user's report and assessed the scope and urgency of the problem.
 - **Evidence-Based Troubleshooting** · Connected the Windows error, PowerShell account state, and Security event to the account lockout diagnosis.
 - **Account Recovery** · Unlocked the user in Active Directory and verified that `LockedOut` changed from `True` to `False`.
-- **User Communication** · Provided an acknowledgement, explained the identity-verification requirement, and requested a sign-in test after recovery.
-- **Ticket Documentation** · Recorded troubleshooting actions and simulated user confirmation before resolving the request.
+- **User Communication** · Acknowledged the report and explained the identity-verification requirement.
+- **Ticket Documentation** · Recorded the troubleshooting steps and marked the simulated ticket as resolved in Jira.
 
 ## Technical Notes
 
