@@ -2,6 +2,10 @@
 
 ## Ticket 01 · Windows Account Lockout
 
+**Scenario** · One user can’t sign in to a domain-joined Windows 11 PC.
+
+**Result** · Confirmed the lockout, unlocked the account, and verified `LockedOut` changed from `True` to `False`.
+
 ## Overview
 
 This project follows an **Active Directory account lockout incident from the initial Jira ticket through to resolution**. A user reports that they cannot sign in to Windows after entering the wrong password several times.
@@ -32,11 +36,9 @@ This is a simulated incident. Identity verification and the final customer confi
 - Unlock the account and verify its updated status.
 - Record troubleshooting and recovery, and show where user confirmation belongs before resolving the ticket.
 
-# Windows Sign-In Troubleshooting & Ticket Resolution
-
 ## Related Lab
 
-This ticket builds on my [Active Directory and PowerShell Lab](https://github.com/NyashaJiri/Active-Directory-PowerShell-Lab). The Ticket 1 walkthrough video is not linked yet.
+This ticket builds on my [Active Directory and PowerShell Lab](https://github.com/NyashaJiri/Active-Directory-PowerShell-Lab) for the Windows Server and domain setup.
 
 ## 1. Ticket Review and Triage
 
@@ -126,7 +128,7 @@ I open **Event Viewer → Windows Logs → Security** and search for the affecte
 
 ### Step 2. Review the account lockout event.
 
-The recording shows **Event ID 4740**, identifying the locked-out account and **CLIENT_PC** as the caller computer.
+The recording shows [**Event ID 4740**](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4740), identifying the locked-out account and **CLIENT_PC** as the caller computer.
 
 ![Event 4740 identifying the locked-out account and caller computer.](phase-4/account-lockout-event.jpg)
 
@@ -162,7 +164,7 @@ I tell the user that the account has been unlocked and ask them to confirm they 
 
 ![Customer reply confirming the unlock and requesting a sign-in test.](phase-6/customer-recovery-update.jpg)
 
-*Screenshot shows the customer-facing update after the account was unlocked.*
+*Screenshot shows the customer-facing reply being drafted after the account was unlocked.*
 
 ### Step 2. Add concise internal notes.
 
@@ -182,11 +184,11 @@ The closing note records simulated user confirmation. In the narration, this con
 
 ## Project Outcomes & Key Achievements
 
-- **Incident Triage** — Reviewed the user's report and assessed the scope and urgency of the problem.
-- **Evidence-Based Troubleshooting** — Connected the Windows error, PowerShell account state, and Security event to the account lockout diagnosis.
-- **Account Recovery** — Unlocked the user in Active Directory and verified that `LockedOut` changed from `True` to `False`.
-- **User Communication** — Provided an acknowledgement, explained the identity-verification requirement, and requested a sign-in test after recovery.
-- **Ticket Documentation** — Recorded troubleshooting actions and simulated user confirmation before resolving the request.
+- **Incident Triage** · Reviewed the user's report and assessed the scope and urgency of the problem.
+- **Evidence-Based Troubleshooting** · Connected the Windows error, PowerShell account state, and Security event to the account lockout diagnosis.
+- **Account Recovery** · Unlocked the user in Active Directory and verified that `LockedOut` changed from `True` to `False`.
+- **User Communication** · Provided an acknowledgement, explained the identity-verification requirement, and requested a sign-in test after recovery.
+- **Ticket Documentation** · Recorded troubleshooting actions and simulated user confirmation before resolving the request.
 
 ## Technical Notes
 
@@ -208,4 +210,3 @@ This lab is one of the hands-on projects I've completed to develop and demonstra
 Feel free to connect with me on [LinkedIn](https://www.linkedin.com/in/nyasha-jiri-86a149334/), explore more of my IT projects and tutorials on my [YouTube Channel](https://youtube.com/@pingnyasha), or visit my [Portfolio Website](https://nyashajiri.com/).
 
 **Built, tested, and documented by Nyasha Prince Jiri.**
-
